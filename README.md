@@ -1,50 +1,40 @@
-# Zenith for Claude
+# Zenith
 
-Zenith connects Claude to the Google Ads accounts your agency or team manages. Ask in plain language and get the figures as cards: account overviews against the period before, campaign performance, keywords and search terms, audits rated by severity, and suggestions ordered by your goal. Anything else Google Ads reports on is a Google Ads Query Language (GAQL) query away, written by Claude.
+Zenith gives your assistant read access to the Google Ads accounts that your agency or team manages. Ask in plain language and get the figures as cards: account overviews against the period before, campaign performance, keywords and search terms, audits rated by severity, and suggestions ordered by your goal. Anything else that Google Ads reports on can be answered with a custom Google Ads query, written for you.
 
 Zenith only reads. It never changes a campaign, a budget, a bid or any other setting in Google Ads.
 
-## What's in this plugin
+## What is included
 
-- **The Zenith connector.** Zenith's remote MCP server, at mcp.zenith.ly, with 13 read-only tools: `list_accounts`, `get_workspace`, `get_user_context`, `execute_gaql`, `render_data_table`, `get_gaql_doc`, `get_reporting_view_doc`, `get_reporting_fields_doc`, `get_account_dashboard`, `run_account_audit`, `get_campaign_performance`, `get_keyword_analysis` and `get_optimization_suggestions`.
-- **Three skills** that teach Claude how to use them well:
-  - **google-ads-audit**: an audit for the goal you name (efficiency, scale or revenue), turned into a plan in order of impact.
-  - **google-ads-report**: a client-ready report on a period against the one before, for one account or several.
-  - **google-ads-query**: custom reports in GAQL, run through Zenith and shown as a table.
+The Zenith connector, with thirteen tools that read Google Ads: account lists, account overviews, campaign performance, keyword and search term analysis, audits, suggestions, custom queries and tables, and the reference guides for writing a query.
 
-The plugin contains no programs: it is the connector's address and the three skills, which are written instructions.
+Three skills that teach the assistant how to use those tools well:
+
+- Google Ads audit: an audit for the goal you name (efficiency, scale or revenue), turned into a plan in order of impact.
+- Google Ads report: a report ready for a client, on a period against the one before, for one account or several.
+- Google Ads query: custom reports, run through Zenith and shown as a table.
+
+Nothing else is included. The skills are written instructions, and the connector is an address.
 
 ## What you need
 
-- A Zenith workspace with at least one Google Ads account connected. Create one at [zenith.ly](https://zenith.ly) and connect Google Ads with your Google account.
-- Each person connects Claude with their own Zenith sign-in, and sees their workspace's accounts.
+A Zenith workspace with at least one Google Ads account connected. Create one on the Zenith website and connect Google Ads with your Google account. Each person connects with their own Zenith account and sees the accounts in their workspace.
 
 ## Getting started
 
-Add Zenith from Claude's directory of plugins and connectors, on the web, desktop or mobile. A plugin added there is also available in Claude Code.
+Add Zenith from the directory, on the web, desktop or mobile. The first time Zenith is used, you are sent to a Zenith page to confirm with your Zenith account and choose Allow. There is nothing else to enter.
 
-The first time Zenith is used, Claude sends you to Zenith's own page to sign in and choose **Allow**. Claude registers itself with Zenith, so there is nothing else to enter.
-
-Then ask, for example:
-
-- "Which Google Ads accounts do I have in Zenith?"
-- "Give me an overview of my Google Ads account for the last 30 days."
-- "Audit my account. My goal is a lower cost per conversion."
-- "What were the top 10 search terms by cost last week?"
+Then ask, for example, which Google Ads accounts you have in Zenith, for an overview of an account over the last 30 days, for an audit with the goal of a lower cost per conversion, or for the top ten search terms by cost last week.
 
 ## What it sends, and where
 
-- Claude calls Zenith's server over HTTPS, with the permission you gave when you chose Allow. Zenith reads Google Ads for the accounts in your workspace, through the Google authorization your workspace gave it, and answers with the figures. That Google authorization stays with Zenith and is never sent to Claude.
-- What Claude sends to Zenith is each tool's arguments: an account's `customer_id`, a period, a goal, or a GAQL query. Zenith doesn't receive your conversation.
-- The cards are a page Zenith's server provides. Claude shows it in a sandboxed frame, which loads its code and styles from Zenith's server and the MCP Apps library from a public CDN.
-- You can disconnect Claude at any time in Zenith, under Connected apps on your profile page, and it stops at once.
+- Your assistant asks Zenith for figures over an encrypted connection, with the permission you gave when you chose Allow. Zenith reads Google Ads for the accounts in your workspace, through the Google authorization your workspace gave it, and answers with the figures. That Google authorization stays with Zenith.
+- What your assistant sends to Zenith is the details of each question: an account, a period, a goal, or a custom query. Zenith does not receive your conversation.
+- The cards are a page that Zenith provides. They are shown in a sandboxed frame, which loads its code and styles from Zenith and a public library from a public content network.
+- You can disconnect at any time in Zenith, under Connected apps on your profile page, and it stops at once.
 
-Privacy policy: [zenith.ly/privacy](https://zenith.ly/privacy/). Terms: [zenith.ly/terms](https://zenith.ly/terms/).
-
-## Support
-
-[zenith.ly/support](https://zenith.ly/support/)
+The privacy policy, terms and support pages are on the Zenith website.
 
 ## License
 
-MIT, copyright Zima Media. See [LICENSE](LICENSE).
+MIT, copyright Zima Media. The full text is in the LICENSE file.
