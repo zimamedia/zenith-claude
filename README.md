@@ -1,5 +1,3 @@
-![Zenith](assets/logo.svg)
-
 # Zenith for Claude
 
 Zenith connects Claude to the Google Ads accounts your agency or team manages. Ask in plain language and get the figures as cards: account overviews against the period before, campaign performance, keywords and search terms, audits rated by severity, and suggestions ordered by your goal. Anything else Google Ads reports on is a Google Ads Query Language (GAQL) query away, written by Claude.
@@ -8,13 +6,13 @@ Zenith only reads. It never changes a campaign, a budget, a bid or any other set
 
 ## What's in this plugin
 
-- **The Zenith connector.** Zenith's remote MCP server at `https://mcp.zenith.ly/mcp`, with 13 read-only tools: `list_accounts`, `get_workspace`, `get_user_context`, `execute_gaql`, `render_data_table`, `get_gaql_doc`, `get_reporting_view_doc`, `get_reporting_fields_doc`, `get_account_dashboard`, `run_account_audit`, `get_campaign_performance`, `get_keyword_analysis` and `get_optimization_suggestions`.
+- **The Zenith connector.** Zenith's remote MCP server, at mcp.zenith.ly, with 13 read-only tools: `list_accounts`, `get_workspace`, `get_user_context`, `execute_gaql`, `render_data_table`, `get_gaql_doc`, `get_reporting_view_doc`, `get_reporting_fields_doc`, `get_account_dashboard`, `run_account_audit`, `get_campaign_performance`, `get_keyword_analysis` and `get_optimization_suggestions`.
 - **Three skills** that teach Claude how to use them well:
-  - `google-ads-audit`: an audit for the goal you name (efficiency, scale or revenue), turned into a plan in order of impact.
-  - `google-ads-report`: a client-ready report on a period against the one before, for one account or several.
-  - `google-ads-query`: custom reports in GAQL, run through Zenith and shown as a table.
+  - **google-ads-audit**: an audit for the goal you name (efficiency, scale or revenue), turned into a plan in order of impact.
+  - **google-ads-report**: a client-ready report on a period against the one before, for one account or several.
+  - **google-ads-query**: custom reports in GAQL, run through Zenith and shown as a table.
 
-The plugin runs nothing on your computer: no hooks, scripts or local servers.
+The plugin contains no programs: it is the connector's address and the three skills, which are written instructions.
 
 ## What you need
 
@@ -25,7 +23,7 @@ The plugin runs nothing on your computer: no hooks, scripts or local servers.
 
 Add Zenith from Claude's directory of plugins and connectors, on the web, desktop or mobile. A plugin added there is also available in Claude Code.
 
-The first time Zenith is used, Claude sends you to Zenith's own page to sign in and choose **Allow**. Claude registers itself with Zenith: there is no client ID or secret to enter.
+The first time Zenith is used, Claude sends you to Zenith's own page to sign in and choose **Allow**. Claude registers itself with Zenith, so there is nothing else to enter.
 
 Then ask, for example:
 
@@ -36,10 +34,10 @@ Then ask, for example:
 
 ## What it sends, and where
 
-- Claude calls Zenith's server, `https://mcp.zenith.ly/mcp`, over HTTPS, with the access token Zenith issued when you allowed it. Zenith reads Google Ads for the accounts in your workspace, through the Google authorization your workspace gave it, and answers with the figures. Google's tokens never leave Zenith.
+- Claude calls Zenith's server over HTTPS, with the permission you gave when you chose Allow. Zenith reads Google Ads for the accounts in your workspace, through the Google authorization your workspace gave it, and answers with the figures. That Google authorization stays with Zenith and is never sent to Claude.
 - What Claude sends to Zenith is each tool's arguments: an account's `customer_id`, a period, a goal, or a GAQL query. Zenith doesn't receive your conversation.
-- The cards are a page Zenith's server provides. Claude shows it in a sandboxed frame, which loads its script and styles from `mcp.zenith.ly` and the MCP Apps library from [esm.sh](https://esm.sh).
-- You can disconnect Claude at any time in Zenith, under Profile & sign-in → Connected apps, and it stops at once.
+- The cards are a page Zenith's server provides. Claude shows it in a sandboxed frame, which loads its code and styles from Zenith's server and the MCP Apps library from a public CDN.
+- You can disconnect Claude at any time in Zenith, under Connected apps on your profile page, and it stops at once.
 
 Privacy policy: [zenith.ly/privacy](https://zenith.ly/privacy/). Terms: [zenith.ly/terms](https://zenith.ly/terms/).
 
@@ -49,4 +47,4 @@ Privacy policy: [zenith.ly/privacy](https://zenith.ly/privacy/). Terms: [zenith.
 
 ## License
 
-MIT, © Zima Media. See [LICENSE](LICENSE).
+MIT, copyright Zima Media. See [LICENSE](LICENSE).
