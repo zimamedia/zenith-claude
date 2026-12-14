@@ -1,4 +1,4 @@
-<img src="assets/logo.svg" alt="Zenith" width="72" height="72">
+![Zenith](assets/logo.svg)
 
 # Zenith for Claude
 
@@ -21,10 +21,9 @@ The plugin runs nothing on your computer: no hooks, scripts or local servers.
 - A Zenith workspace with at least one Google Ads account connected. Create one at [zenith.ly](https://zenith.ly) and connect Google Ads with your Google account.
 - Each person connects Claude with their own Zenith sign-in, and sees their workspace's accounts.
 
-## Install
+## Getting started
 
-- **Claude (web, desktop and mobile):** add Zenith from Claude's directory of plugins and connectors. Before it is listed there, add it under Settings → Connectors → Add custom connector, with the URL `https://mcp.zenith.ly/mcp`.
-- **Claude Code:** run `/plugin marketplace add zimamedia/zenith-claude`, then `/plugin install zenith@zenith`, then `/mcp` to sign in to Zenith.
+Add Zenith from Claude's directory of plugins and connectors, on the web, desktop or mobile. A plugin added there is also available in Claude Code.
 
 The first time Zenith is used, Claude sends you to Zenith's own page to sign in and choose **Allow**. Claude registers itself with Zenith: there is no client ID or secret to enter.
 
@@ -39,7 +38,7 @@ Then ask, for example:
 
 - Claude calls Zenith's server, `https://mcp.zenith.ly/mcp`, over HTTPS, with the access token Zenith issued when you allowed it. Zenith reads Google Ads for the accounts in your workspace, through the Google authorization your workspace gave it, and answers with the figures. Google's tokens never leave Zenith.
 - What Claude sends to Zenith is each tool's arguments: an account's `customer_id`, a period, a goal, or a GAQL query. Zenith doesn't receive your conversation.
-- The cards are a page Zenith's server provides. Claude shows it in a sandboxed frame, which loads its script and styles from `mcp.zenith.ly` and the MCP Apps library from `esm.sh`.
+- The cards are a page Zenith's server provides. Claude shows it in a sandboxed frame, which loads its script and styles from `mcp.zenith.ly` and the MCP Apps library from [esm.sh](https://esm.sh).
 - You can disconnect Claude at any time in Zenith, under Profile & sign-in → Connected apps, and it stops at once.
 
 Privacy policy: [zenith.ly/privacy](https://zenith.ly/privacy/). Terms: [zenith.ly/terms](https://zenith.ly/terms/).
